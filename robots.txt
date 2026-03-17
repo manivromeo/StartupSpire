@@ -1,0 +1,58 @@
+# StartupSpire — robots.txt
+# Auto-generated | Last updated: 2026-03-16
+
+User-agent: *
+Allow: /
+
+# Block admin and CMS paths from indexing
+Disallow: /admin/
+Disallow: /cms/
+Disallow: /api/
+Disallow: /login/
+Disallow: /dashboard/
+Disallow: /_next/
+Disallow: /static/admin/
+
+# Block search/filter query params from creating duplicate pages
+Disallow: /*?sort=
+Disallow: /*?filter=
+Disallow: /*?page=
+Disallow: /*?ref=
+Disallow: /*?utm_
+
+# Allow Googlebot full access to content
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+Disallow: /login/
+Disallow: /api/
+
+# Allow Google Image Bot
+User-agent: Googlebot-Image
+Allow: /
+
+# Allow Bingbot
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /login/
+
+# Block bad bots
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: SemrushBot
+Crawl-delay: 10
+
+# Sitemap location — submitted to Google Search Console
+Sitemap: https://startupspire.com/sitemap.xml
+Sitemap: https://startupspire.com/sitemap-news.xml
+
+# Crawl-delay for general bots (seconds)
+Crawl-delay: 2

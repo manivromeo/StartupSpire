@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StartupSpire — Admin CMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --accent:#E05A2B;
+  --accent-light:#FDF0EB;
+  --bg:#F7F6F3;
+  --surface:#FFFFFF;
+  --border:#E8E6E0;
+  --border-strong:#D0CEC8;
+  --text:#1A1916;
+  --text2:#6B6860;
+  --text3:#A09E98;
+  --sidebar-w:240px;
+  --green:#1D9E75;
+  --green-light:#E1F5EE;
+  --amber:#BA7517;
+  --amber-light:#FAEEDA;
+  --red:#A32D2D;
+  --red-light:#FCEBEB;
+  --blue:#185FA5;
+  --blue-light:#E6F1FB;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-w);background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:100}
+.sidebar-logo{padding:20px 20px 16px;border-bottom:1px solid var(--border)}
+.sidebar-logo .logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--text)}
+.sidebar-logo .logo span{color:var(--accent)}
+.sidebar-logo .role-badge{display:inline-block;font-size:10px;font-weight:600;background:var(--accent-light);color:var(--accent);padding:2px 8px;border-radius:4px;margin-top:4px;letter-spacing:0.4px;text-transform:uppercase}
+.sidebar-nav{flex:1;padding:12px 10px;overflow-y:auto}
+.nav-section{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);padding:10px 10px 4px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;color:var(--text2);transition:all 0.15s;text-decoration:none;margin-bottom:1px}
+.nav-item:hover{background:var(--bg);color:var(--text)}
+.nav-item.active{background:var(--accent-light);color:var(--accent)}
+.nav-item svg{width:16px;height:16px;flex-shrink:0;opacity:0.7}
+.nav-item.active svg{opacity:1}
+.nav-badge{margin-left:auto;font-size:10px;font-weight:600;background:var(--accent);color:#fff;padding:1px 7px;border-radius:10px}
+.sidebar-footer{padding:14px;border-top:1px solid var(--border)}
+.user-card{display:flex;align-items:center;gap:10px}
+.user-avatar{width:34px;height:34px;border-radius:50%;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--accent);flex-shrink:0}
+.user-name{font-size:13px;font-weight:500}
+.user-email{font-size:11px;color:var(--text3)}
+.logout-btn{margin-left:auto;background:none;border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:11px;color:var(--text2);cursor:pointer;transition:all 0.15s}
+.logout-btn:hover{background:var(--red-light);color:var(--red);border-color:var(--red)}
+
+/* MAIN */
+.main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 28px;height:56px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50}
+.topbar-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;flex:1}
+.search-wrap{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:7px 12px;width:260px}
+.search-wrap input{background:none;border:none;outline:none;font-size:13px;color:var(--text);font-family:'DM Sans',sans-serif;width:100%}
+.search-wrap input::placeholder{color:var(--text3)}
+.topbar-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:'DM Sans',sans-serif;transition:opacity 0.15s}
+.topbar-btn:hover{opacity:0.9}
+
+/* PAGE CONTENT */
+.page{padding:28px;display:none}
+.page.active{display:block}
+
+/* STATS ROW */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+.stat-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);margin-bottom:8px}
+.stat-value{font-size:28px;font-weight:700;font-family:'Playfair Display',serif;color:var(--text);line-height:1}
+.stat-sub{font-size:12px;color:var(--text3);margin-top:6px}
+.stat-sub span{color:var(--green);font-weight:600}
+
+/* ARTICLE TABLE */
+.section-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:24px}
+.section-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.section-head h3{font-size:15px;font-weight:600}
+.filter-row{display:flex;gap:8px;align-items:center}
+.filter-pill{font-size:12px;font-weight:500;padding:5px 12px;border-radius:20px;border:1px solid var(--border);cursor:pointer;transition:all 0.15s;color:var(--text2);background:var(--surface)}
+.filter-pill.active,.filter-pill:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+table{width:100%;border-collapse:collapse}
+thead tr{background:var(--bg)}
+th{padding:10px 16px;text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);border-bottom:1px solid var(--border)}
+td{padding:14px 16px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg)}
+.art-title{font-weight:500;color:var(--text);max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.art-author{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)}
+.author-dot{width:22px;height:22px;border-radius:50%;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--accent)}
+.status-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px}
+.status-badge.published{background:var(--green-light);color:var(--green)}
+.status-badge.draft{background:var(--amber-light);color:var(--amber)}
+.status-badge.review{background:var(--blue-light);color:var(--blue)}
+.status-dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+.action-btns{display:flex;gap:6px}
+.btn-sm{font-size:11px;font-weight:500;padding:4px 10px;border-radius:6px;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text2);transition:all 0.15s;font-family:'DM Sans',sans-serif}
+.btn-sm:hover{background:var(--bg)}
+.btn-sm.edit:hover{background:var(--blue-light);color:var(--blue);border-color:var(--blue)}
+.btn-sm.del:hover{background:var(--red-light);color:var(--red);border-color:var(--red)}
+.btn-sm.pub:hover{background:var(--green-light);color:var(--green);border-color:var(--green)}
+
+/* ARTICLE EDITOR */
+.editor-grid{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}
+.editor-main{display:flex;flex-direction:column;gap:16px}
+.editor-sidebar-panel{display:flex;flex-direction:column;gap:16px}
+.form-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px}
+.form-card h3{font-size:14px;font-weight:600;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.form-group{margin-bottom:14px}
+.form-group:last-child{margin-bottom:0}
+label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.4px}
+input[type=text],input[type=url],textarea,select{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--surface);outline:none;transition:border-color 0.15s;resize:vertical}
+input[type=text]:focus,input[type=url]:focus,textarea:focus,select:focus{border-color:var(--accent)}
+textarea{min-height:80px;line-height:1.5}
+.char-count{font-size:11px;color:var(--text3);text-align:right;margin-top:3px}
+.slug-row{display:flex;align-items:center;gap:8px}
+.slug-prefix{font-size:12px;color:var(--text3);white-space:nowrap}
+.tag-input-wrap{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:1px solid var(--border);border-radius:8px;min-height:42px;cursor:text}
+.tag-chip{display:flex;align-items:center;gap:4px;background:var(--accent-light);color:var(--accent);font-size:12px;font-weight:500;padding:3px 8px;border-radius:4px}
+.tag-chip button{background:none;border:none;cursor:pointer;color:var(--accent);font-size:14px;line-height:1;padding:0}
+.tag-input-wrap input{border:none;outline:none;font-size:13px;font-family:'DM Sans',sans-serif;flex:1;min-width:80px;background:none}
+.image-upload-area{border:2px dashed var(--border);border-radius:10px;padding:24px;text-align:center;cursor:pointer;transition:all 0.15s}
+.image-upload-area:hover{border-color:var(--accent);background:var(--accent-light)}
+.image-upload-area svg{width:32px;height:32px;color:var(--text3);margin:0 auto 8px}
+.image-upload-area p{font-size:13px;color:var(--text2);font-weight:500}
+.image-upload-area span{font-size:11px;color:var(--text3)}
+.seo-score{display:flex;align-items:center;gap:10px;padding:12px;background:var(--green-light);border-radius:8px;margin-bottom:14px}
+.seo-bar-wrap{flex:1;background:#C0DDB7;border-radius:4px;height:6px}
+.seo-bar{height:6px;border-radius:4px;background:var(--green);width:72%}
+.seo-score-num{font-size:16px;font-weight:700;color:var(--green)}
+.seo-score-label{font-size:11px;color:var(--green)}
+.publish-btn{width:100%;padding:12px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity 0.15s}
+.publish-btn:hover{opacity:0.9}
+.save-draft-btn{width:100%;padding:10px;background:var(--surface);color:var(--text2);border:1px solid var(--border);border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s;margin-top:8px}
+.save-draft-btn:hover{background:var(--bg)}
+
+/* RICH TEXT EDITOR TOOLBAR */
+.editor-toolbar{display:flex;flex-wrap:wrap;gap:4px;padding:10px;border-bottom:1px solid var(--border);background:var(--bg)}
+.tb-btn{padding:5px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface);cursor:pointer;font-size:12px;font-weight:600;color:var(--text2);font-family:'DM Sans',sans-serif;transition:all 0.15s;min-width:28px;text-align:center}
+.tb-btn:hover,.tb-btn.active{background:var(--accent-light);color:var(--accent);border-color:var(--accent)}
+.tb-sep{width:1px;background:var(--border);margin:4px 2px}
+.editor-body{min-height:320px;padding:20px;font-size:15px;line-height:1.8;outline:none;color:var(--text)}
+.editor-body:empty::before{content:'Start writing your article here...';color:var(--text3)}
+
+/* USERS PAGE */
+.users-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.user-tile{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px}
+.user-tile-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.user-tile-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+.user-tile-name{font-size:14px;font-weight:600}
+.user-tile-role{font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;display:inline-block;margin-top:2px}
+.role-superadmin{background:#F5C4B3;color:#712B13}
+.role-editor{background:var(--blue-light);color:var(--blue)}
+.user-tile-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.user-stat{background:var(--bg);border-radius:7px;padding:8px 10px}
+.user-stat-val{font-size:16px;font-weight:700;font-family:'Playfair Display',serif}
+.user-stat-label{font-size:10px;color:var(--text3);margin-top:1px}
+.user-tile-actions{display:flex;gap:6px}
+
+/* SEO PAGE */
+.seo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.seo-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px}
+.seo-card h4{font-size:14px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.seo-item{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.seo-item:last-child{border-bottom:none}
+.seo-item-label{color:var(--text2)}
+.seo-status{font-size:11px;font-weight:600;padding:2px 9px;border-radius:4px}
+.seo-ok{background:var(--green-light);color:var(--green)}
+.seo-warn{background:var(--amber-light);color:var(--amber)}
+.seo-err{background:var(--red-light);color:var(--red)}
+.indexing-list .seo-item{cursor:pointer}
+.indexing-list .seo-item:hover{background:var(--bg);margin:0 -20px;padding:10px 20px}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--text);color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;font-weight:500;z-index:9999;opacity:0;transform:translateY(10px);transition:all 0.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.success{background:var(--green)}
+.toast.error{background:var(--red)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:500;display:none;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:14px;padding:28px;width:460px;max-width:90vw}
+.modal h3{font-size:18px;font-weight:700;font-family:'Playfair Display',serif;margin-bottom:6px}
+.modal p{font-size:13px;color:var(--text2);margin-bottom:20px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end}
+.btn-cancel{padding:8px 16px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-danger{padding:8px 16px;border:none;border-radius:8px;background:var(--red);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-primary{padding:8px 16px;border:none;border-radius:8px;background:var(--accent);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:48px 20px;color:var(--text3)}
+.empty-state svg{width:48px;height:48px;margin:0 auto 12px;opacity:0.4}
+.empty-state p{font-size:14px}
+
+/* RESPONSIVE TWEAKS */
+@media(max-width:900px){
+  .stats-row{grid-template-columns:1fr 1fr}
+  .editor-grid{grid-template-columns:1fr}
+  .users-grid{grid-template-columns:1fr 1fr}
+  .seo-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo">Startup<span>Spire</span></div>
+    <div class="role-badge">Super Admin</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Content</div>
+    <a class="nav-item active" onclick="showPage('dashboard',this)">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </a>
+    <a class="nav-item" onclick="showPage('articles',this)">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      All Articles
+      <span class="nav-badge">24</span>
+    </a>
+    <a class="nav-item" onclick="showPage('editor',this)">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      Write Article
+    </a>
+    <div class="nav-section">Management</div>
+    <a class="nav-item" onclick="showPage('users',this)">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      Editors
+    </a>
+    <a class="nav-item" onclick="showPage('seo',this)">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      SEO & Indexing
+    </a>
+    <a class="nav-item" onclick="showPage('media',this)">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      Media Library
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-avatar">SA</div>
+      <div>
+        <div class="user-name">Super Admin</div>
+        <div class="user-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5b3a3f3632351b282f3a292f2e2b2f3a37302275383436">[email&#160;protected]</a></div>
+      </div>
+      <button class="logout-btn">Exit</button>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-title" id="topbar-title">Dashboard</div>
+    <div class="search-wrap">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search articles..." oninput="searchArticles(this.value)">
+    </div>
+    <button class="topbar-btn" onclick="showPage('editor',document.querySelector('[onclick*=editor]'))">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      New Article
+    </button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="page active" id="page-dashboard">
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Total Articles</div>
+        <div class="stat-value">24</div>
+        <div class="stat-sub"><span>+3</span> this week</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Published</div>
+        <div class="stat-value">18</div>
+        <div class="stat-sub"><span>75%</span> of total</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Drafts</div>
+        <div class="stat-value">6</div>
+        <div class="stat-sub">Pending review</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Editors</div>
+        <div class="stat-value">4</div>
+        <div class="stat-sub">Active this week</div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <h3>Recent Articles</h3>
+        <div class="filter-row">
+          <div class="filter-pill active" onclick="filterStatus('all',this)">All</div>
+          <div class="filter-pill" onclick="filterStatus('published',this)">Published</div>
+          <div class="filter-pill" onclick="filterStatus('draft',this)">Drafts</div>
+          <div class="filter-pill" onclick="filterStatus('review',this)">In Review</div>
+        </div>
+      </div>
+      <table id="articles-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Author</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="articles-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ALL ARTICLES -->
+  <div class="page" id="page-articles">
+    <div class="section-card">
+      <div class="section-head">
+        <h3>All Articles</h3>
+        <div class="filter-row">
+          <div class="filter-pill active" onclick="filterStatus('all',this)">All</div>
+          <div class="filter-pill" onclick="filterStatus('published',this)">Published</div>
+          <div class="filter-pill" onclick="filterStatus('draft',this)">Drafts</div>
+          <div class="filter-pill" onclick="filterStatus('review',this)">In Review</div>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Author</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="articles-tbody2"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ARTICLE EDITOR -->
+  <div class="page" id="page-editor">
+    <div class="editor-grid">
+      <div class="editor-main">
+        <!-- Title -->
+        <div class="form-card">
+          <div class="form-group">
+            <label>Article Title</label>
+            <input type="text" id="art-title" placeholder="Enter a compelling article title..." oninput="updateSlug(this.value);updateSeoPreview()">
+          </div>
+          <div class="form-group">
+            <label>Slug (URL)</label>
+            <div class="slug-row">
+              <span class="slug-prefix">startupspire.com/</span>
+              <input type="text" id="art-slug" placeholder="auto-generated-slug" style="flex:1">
+            </div>
+          </div>
+        </div>
+
+        <!-- Rich Text Editor -->
+        <div class="section-card">
+          <div class="editor-toolbar">
+            <button class="tb-btn active" onclick="execCmd('bold')" title="Bold"><b>B</b></button>
+            <button class="tb-btn" onclick="execCmd('italic')" title="Italic"><i>I</i></button>
+            <button class="tb-btn" onclick="execCmd('underline')" title="Underline"><u>U</u></button>
+            <div class="tb-sep"></div>
+            <button class="tb-btn" onclick="execCmd('formatBlock','h2')" title="H2">H2</button>
+            <button class="tb-btn" onclick="execCmd('formatBlock','h3')" title="H3">H3</button>
+            <button class="tb-btn" onclick="execCmd('formatBlock','p')" title="Paragraph">P</button>
+            <div class="tb-sep"></div>
+            <button class="tb-btn" onclick="execCmd('insertUnorderedList')" title="Bullet list">• List</button>
+            <button class="tb-btn" onclick="execCmd('insertOrderedList')" title="Numbered list">1. List</button>
+            <div class="tb-sep"></div>
+            <button class="tb-btn" onclick="insertLink()" title="Link">Link</button>
+            <button class="tb-btn" onclick="execCmd('blockquote')" title="Quote">❝</button>
+            <div class="tb-sep"></div>
+            <button class="tb-btn" onclick="execCmd('undo')" title="Undo">↩</button>
+            <button class="tb-btn" onclick="execCmd('redo')" title="Redo">↪</button>
+          </div>
+          <div class="editor-body" id="editor-body" contenteditable="true" oninput="updateWordCount()"></div>
+          <div style="padding:8px 16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:11px;color:var(--text3)">
+            <span id="word-count">0 words</span>
+            <span id="read-time">0 min read</span>
+          </div>
+        </div>
+
+        <!-- SEO Fields -->
+        <div class="form-card">
+          <h3>SEO & Meta</h3>
+          <div class="form-group">
+            <label>Meta Title <span style="color:var(--text3);font-weight:400">(50–60 chars ideal)</span></label>
+            <input type="text" id="meta-title" placeholder="SEO optimised title for Google..." oninput="updateCharCount(this,'meta-title-count',60);updateSeoPreview()">
+            <div class="char-count"><span id="meta-title-count">0</span>/60</div>
+          </div>
+          <div class="form-group">
+            <label>Meta Description <span style="color:var(--text3);font-weight:400">(150–160 chars ideal)</span></label>
+            <textarea id="meta-desc" rows="3" placeholder="Brief description shown in Google search results..." oninput="updateCharCount(this,'meta-desc-count',160);updateSeoPreview()"></textarea>
+            <div class="char-count"><span id="meta-desc-count">0</span>/160</div>
+          </div>
+          <div class="form-group">
+            <label>Focus Keyword</label>
+            <input type="text" id="focus-kw" placeholder="e.g. Indian startup funding 2026" oninput="updateSeoScore()">
+          </div>
+          <div class="form-group">
+            <label>Keywords (comma separated)</label>
+            <input type="text" id="keywords" placeholder="startup, funding, India, Series A...">
+          </div>
+          <div class="form-group">
+            <label>Canonical URL</label>
+            <input type="url" id="canonical" placeholder="https://startupspire.com/your-article-slug">
+          </div>
+
+          <!-- Google Preview -->
+          <div style="margin-top:16px;padding:14px;background:var(--bg);border-radius:8px;border:1px solid var(--border)">
+            <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);margin-bottom:8px">Google Preview</div>
+            <div id="preview-url" style="font-size:12px;color:#1a6f3c;margin-bottom:3px">startupspire.com › your-article</div>
+            <div id="preview-title" style="font-size:15px;color:#1a0dab;font-weight:500;cursor:pointer;margin-bottom:3px">Article title will appear here</div>
+            <div id="preview-desc" style="font-size:13px;color:#4d5156;line-height:1.5">Meta description will appear here — make it compelling to improve click-through rate.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR PANEL -->
+      <div class="editor-sidebar-panel">
+        <!-- Publish -->
+        <div class="form-card">
+          <h3>Publish</h3>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="art-status">
+              <option value="draft">Draft</option>
+              <option value="review">In Review</option>
+              <option value="published">Published</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Publish Date</label>
+            <input type="text" id="art-date" placeholder="Now / Schedule...">
+          </div>
+          <button class="publish-btn" onclick="publishArticle()">Publish Article</button>
+          <button class="save-draft-btn" onclick="saveDraft()">Save as Draft</button>
+        </div>
+
+        <!-- Category & Tags -->
+        <div class="form-card">
+          <h3>Category & Tags</h3>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="art-category">
+              <option>Select category...</option>
+              <option>News</option>
+              <option>Funding</option>
+              <option>Interviews</option>
+              <option>Opinions</option>
+              <option>Insights</option>
+              <option>Collections</option>
+              <option>Learnings</option>
+              <option>Finance</option>
+              <option>IPO</option>
+              <option>AI & Tech</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tags</label>
+            <div class="tag-input-wrap" id="tag-wrap" onclick="document.getElementById('tag-input').focus()">
+              <input type="text" id="tag-input" placeholder="Add tag + Enter" onkeydown="addTag(event)">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Author</label>
+            <select id="art-author">
+              <option>Nitin Konde</option>
+              <option>Muskaan Kapoor</option>
+              <option>Shubham Kumar</option>
+              <option>StartupSpire Official</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Featured Image -->
+        <div class="form-card">
+          <h3>Featured Image</h3>
+          <div class="image-upload-area" id="upload-area" onclick="document.getElementById('img-input').click()" ondragover="event.preventDefault()" ondrop="handleDrop(event)">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <p>Click or drag image here</p>
+            <span>PNG, JPG, WebP — max 5MB</span>
+            <input type="file" id="img-input" accept="image/*" style="display:none" onchange="previewImage(this)">
+          </div>
+          <div id="img-preview" style="display:none;margin-top:10px">
+            <img id="img-preview-el" style="width:100%;border-radius:8px;border:1px solid var(--border)">
+            <div style="display:flex;gap:6px;margin-top:8px">
+              <button class="btn-sm" style="flex:1" onclick="document.getElementById('img-input').click()">Replace</button>
+              <button class="btn-sm del" onclick="removeImage()">Remove</button>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:12px">
+            <label>Alt Text (for SEO)</label>
+            <input type="text" placeholder="Describe the image...">
+          </div>
+        </div>
+
+        <!-- SEO Score -->
+        <div class="form-card">
+          <h3>SEO Score</h3>
+          <div class="seo-score" id="seo-score-card">
+            <div style="flex:1">
+              <div style="font-size:11px;font-weight:600;color:var(--green);margin-bottom:4px">SEO Score</div>
+              <div class="seo-bar-wrap"><div class="seo-bar" id="seo-bar"></div></div>
+            </div>
+            <div>
+              <div class="seo-score-num" id="seo-score-num">0%</div>
+            </div>
+          </div>
+          <div id="seo-checklist" style="display:flex;flex-direction:column;gap:6px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDITORS / USERS PAGE -->
+  <div class="page" id="page-users">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <div style="font-size:14px;color:var(--text2)">Manage who can publish and edit articles</div>
+      <button class="topbar-btn" onclick="openAddEditor()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Editor
+      </button>
+    </div>
+    <div class="users-grid" id="users-grid"></div>
+  </div>
+
+  <!-- SEO PAGE -->
+  <div class="page" id="page-seo">
+    <div class="seo-grid">
+      <div class="seo-card">
+        <h4>
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Site Health
+        </h4>
+        <div class="seo-item"><span class="seo-item-label">sitemap.xml</span><span class="seo-status seo-ok">Active</span></div>
+        <div class="seo-item"><span class="seo-item-label">robots.txt</span><span class="seo-status seo-ok">Active</span></div>
+        <div class="seo-item"><span class="seo-item-label">Canonical URLs</span><span class="seo-status seo-ok">Set on all pages</span></div>
+        <div class="seo-item"><span class="seo-item-label">Open Graph tags</span><span class="seo-status seo-ok">Enabled</span></div>
+        <div class="seo-item"><span class="seo-item-label">Twitter Cards</span><span class="seo-status seo-ok">Enabled</span></div>
+        <div class="seo-item"><span class="seo-item-label">JSON-LD Schema</span><span class="seo-status seo-ok">Article markup</span></div>
+        <div class="seo-item"><span class="seo-item-label">SSL / HTTPS</span><span class="seo-status seo-ok">Secure</span></div>
+        <div class="seo-item"><span class="seo-item-label">Page speed (mobile)</span><span class="seo-status seo-warn">Improve images</span></div>
+      </div>
+      <div class="seo-card">
+        <h4>
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Indexing Status
+        </h4>
+        <div class="seo-item"><span class="seo-item-label">Indexed articles</span><span class="seo-status seo-ok">16 / 18</span></div>
+        <div class="seo-item"><span class="seo-item-label">Pending indexing</span><span class="seo-status seo-warn">2 articles</span></div>
+        <div class="seo-item"><span class="seo-item-label">Crawl errors</span><span class="seo-status seo-ok">None</span></div>
+        <div class="seo-item"><span class="seo-item-label">Last sitemap ping</span><span class="seo-status seo-ok">Today 9:30am</span></div>
+        <div class="seo-item"><span class="seo-item-label">Google Search Console</span><span class="seo-status seo-ok">Connected</span></div>
+      </div>
+    </div>
+    <div class="section-card">
+      <div class="section-head"><h3>Article Indexing Status</h3></div>
+      <div class="indexing-list" id="indexing-list"></div>
+    </div>
+  </div>
+
+  <!-- MEDIA LIBRARY -->
+  <div class="page" id="page-media">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <div style="font-size:14px;color:var(--text2)">All uploaded images stored on Cloudinary</div>
+      <button class="topbar-btn">Upload Image</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px" id="media-grid"></div>
+  </div>
+
+</main>
+
+<!-- DELETE MODAL -->
+<div class="modal-overlay" id="delete-modal">
+  <div class="modal">
+    <h3>Delete Article?</h3>
+    <p>This action cannot be undone. The article will be permanently removed from the platform and deindexed from Google.</p>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('delete-modal')">Cancel</button>
+      <button class="btn-danger" onclick="confirmDelete()">Delete Article</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD EDITOR MODAL -->
+<div class="modal-overlay" id="add-editor-modal">
+  <div class="modal">
+    <h3>Add New Editor</h3>
+    <p>They'll receive an email invite to set their password and access the CMS.</p>
+    <div class="form-group" style="margin-bottom:14px">
+      <label>Full Name</label>
+      <input type="text" id="new-editor-name" placeholder="e.g. Priya Sharma">
+    </div>
+    <div class="form-group" style="margin-bottom:14px">
+      <label>Email Address</label>
+      <input type="text" id="new-editor-email" placeholder="priya@startupspire.com">
+    </div>
+    <div class="form-group" style="margin-bottom:20px">
+      <label>Role</label>
+      <select id="new-editor-role">
+        <option value="editor">Editor</option>
+        <option value="superadmin">Super Admin</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('add-editor-modal')">Cancel</button>
+      <button class="btn-primary" onclick="addEditor()">Send Invite</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// DATA
+const articles = [
+  {id:1,title:"PhonePe Puts IPO on Hold Due to War-Driven Market Volatility",category:"IPO",author:"Nitin Konde",status:"published",date:"16 Mar 2026",initials:"NK"},
+  {id:2,title:"Meta to Cut 15,000 Jobs in Biggest Layoff Ever Amid AI Push",category:"Layoffs",author:"StartupSpire",status:"published",date:"14 Mar 2026",initials:"ST"},
+  {id:3,title:"upGrad Acquires Unacademy in All-Stock Deal",category:"Edtech",author:"Shubham Kumar",status:"review",date:"16 Mar 2026",initials:"SK"},
+  {id:4,title:"FedEx Moves Toward AI Agent Workforce in Major Automation Push",category:"AI",author:"Nitin Konde",status:"published",date:"15 Mar 2026",initials:"NK"},
+  {id:5,title:"IDBI Bank Shares Crash 13% After Stake Sale Reports",category:"Finance",author:"StartupSpire",status:"draft",date:"16 Mar 2026",initials:"ST"},
+  {id:6,title:"No AI, No Promotion: Accenture Makes AI Skills Mandatory",category:"Careers",author:"Muskaan Kapoor",status:"published",date:"14 Mar 2026",initials:"MK"},
+  {id:7,title:"NSE IPO 2026: Exchange Appoints 20 Merchant Bankers",category:"IPO",author:"Muskaan Kapoor",status:"published",date:"13 Mar 2026",initials:"MK"},
+  {id:8,title:"Travis Kalanick Bets on Robotics with New Startup Atoms",category:"Startups",author:"Nitin Konde",status:"draft",date:"16 Mar 2026",initials:"NK"},
+];
+
+const users = [
+  {name:"Super Admin",email:"admin@startupspire.com",role:"superadmin",articles:24,published:18,initials:"SA",color:"#F5C4B3",textColor:"#712B13"},
+  {name:"Nitin Konde",email:"nitin@startupspire.com",role:"editor",articles:9,published:7,initials:"NK",color:"#B5D4F4",textColor:"#0C447C"},
+  {name:"Muskaan Kapoor",email:"muskaan@startupspire.com",role:"editor",articles:6,published:5,initials:"MK",color:"#9FE1CB",textColor:"#085041"},
+  {name:"Shubham Kumar",email:"shubham@startupspire.com",role:"editor",articles:5,published:4,initials:"SK",color:"#FAC775",textColor:"#633806"},
+];
+
+let deleteTarget = null;
+let tags = [];
+let currentFilter = 'all';
+
+// RENDER ARTICLES TABLE
+function renderArticles(data, tbodyId) {
+  const tbody = document.getElementById(tbodyId);
+  if (!tbody) return;
+  if (!data.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text3)">No articles found</td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.map(a => `
+    <tr data-status="${a.status}">
+      <td><div class="art-title" title="${a.title}">${a.title}</div></td>
+      <td><span style="font-size:12px;background:var(--bg);padding:3px 8px;border-radius:4px;color:var(--text2)">${a.category}</span></td>
+      <td><div class="art-author"><div class="author-dot">${a.initials}</div>${a.author}</div></td>
+      <td><span class="status-badge ${a.status}"><span class="status-dot"></span>${a.status.charAt(0).toUpperCase()+a.status.slice(1)}</span></td>
+      <td style="color:var(--text3);font-size:12px">${a.date}</td>
+      <td>
+        <div class="action-btns">
+          <button class="btn-sm edit" onclick="editArticle(${a.id})">Edit</button>
+          <button class="btn-sm pub" onclick="togglePublish(${a.id})">${a.status==='published'?'Unpublish':'Publish'}</button>
+          <button class="btn-sm del" onclick="openDelete(${a.id})">Delete</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function filterStatus(status, el) {
+  currentFilter = status;
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  const filtered = status === 'all' ? articles : articles.filter(a => a.status === status);
+  renderArticles(filtered, 'articles-tbody');
+  renderArticles(filtered, 'articles-tbody2');
+}
+
+function searchArticles(q) {
+  const filtered = articles.filter(a => a.title.toLowerCase().includes(q.toLowerCase()) || a.category.toLowerCase().includes(q.toLowerCase()));
+  renderArticles(filtered, 'articles-tbody');
+  renderArticles(filtered, 'articles-tbody2');
+}
+
+// RENDER USERS
+function renderUsers() {
+  const grid = document.getElementById('users-grid');
+  grid.innerHTML = users.map((u,i) => `
+    <div class="user-tile">
+      <div class="user-tile-top">
+        <div class="user-tile-avatar" style="background:${u.color};color:${u.textColor}">${u.initials}</div>
+        <div>
+          <div class="user-tile-name">${u.name}</div>
+          <span class="user-tile-role role-${u.role}">${u.role === 'superadmin' ? 'Super Admin' : 'Editor'}</span>
+        </div>
+      </div>
+      <div class="user-tile-stats">
+        <div class="user-stat">
+          <div class="user-stat-val">${u.articles}</div>
+          <div class="user-stat-label">Total</div>
+        </div>
+        <div class="user-stat">
+          <div class="user-stat-val">${u.published}</div>
+          <div class="user-stat-label">Published</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:12px">${u.email}</div>
+      ${i > 0 ? `<div class="user-tile-actions">
+        <button class="btn-sm edit" style="flex:1" onclick="showToast('Permissions updated','success')">Edit Role</button>
+        <button class="btn-sm del" onclick="removeUser(${i})">Remove</button>
+      </div>` : `<div style="font-size:11px;color:var(--text3)">Platform owner</div>`}
+    </div>
+  `).join('');
+}
+
+// RENDER INDEXING
+function renderIndexing() {
+  const list = document.getElementById('indexing-list');
+  list.innerHTML = articles.filter(a => a.status === 'published').map(a => `
+    <div class="seo-item" style="padding:12px 20px;display:flex;align-items:center">
+      <div style="flex:1;font-size:13px;font-weight:500">${a.title}</div>
+      <div style="font-size:12px;color:var(--text3);margin-right:16px">${a.date}</div>
+      <span class="seo-status ${Math.random() > 0.2 ? 'seo-ok' : 'seo-warn'}">${Math.random() > 0.2 ? 'Indexed' : 'Pending'}</span>
+    </div>
+  `).join('');
+}
+
+// RENDER MEDIA
+function renderMedia() {
+  const grid = document.getElementById('media-grid');
+  const imgs = [
+    'https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=300&q=70',
+    'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=300&q=70',
+    'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=300&q=70',
+    'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=300&q=70',
+    'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=300&q=70',
+    'https://images.unsplash.com/photo-1642790551116-304d86d2e6a9?w=300&q=70',
+    'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=300&q=70',
+    'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=300&q=70',
+    'https://images.unsplash.com/photo-1549923746-c502d488b3ea?w=300&q=70',
+    'https://images.unsplash.com/photo-1560472355-536de3962603?w=300&q=70',
+  ];
+  grid.innerHTML = imgs.map(src => `
+    <div style="border-radius:8px;overflow:hidden;border:1px solid var(--border);cursor:pointer;position:relative" class="media-item">
+      <img src="${src}" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block">
+      <div style="padding:6px 8px;font-size:10px;color:var(--text3)">article-img.jpg</div>
+    </div>
+  `).join('');
+}
+
+// NAVIGATION
+function showPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if (el) el.classList.add('active');
+  const titles = {dashboard:'Dashboard',articles:'All Articles',editor:'Write Article',users:'Editors',seo:'SEO & Indexing',media:'Media Library'};
+  document.getElementById('topbar-title').textContent = titles[id] || id;
+  if (id === 'users') renderUsers();
+  if (id === 'seo') renderIndexing();
+  if (id === 'media') renderMedia();
+}
+
+// EDITOR FUNCTIONS
+function execCmd(cmd, val) {
+  document.execCommand(cmd, false, val || null);
+  document.getElementById('editor-body').focus();
+}
+
+function insertLink() {
+  const url = prompt('Enter URL:');
+  if (url) document.execCommand('createLink', false, url);
+}
+
+function updateWordCount() {
+  const text = document.getElementById('editor-body').innerText;
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  document.getElementById('word-count').textContent = words + ' words';
+  document.getElementById('read-time').textContent = Math.ceil(words/200) + ' min read';
+}
+
+function updateSlug(val) {
+  const slug = val.toLowerCase().replace(/[^a-z0-9\s-]/g,'').replace(/\s+/g,'-').replace(/-+/g,'-').substring(0,60);
+  document.getElementById('art-slug').value = slug;
+  document.getElementById('canonical').value = 'https://startupspire.com/' + slug;
+  document.getElementById('preview-url').textContent = 'startupspire.com › ' + (slug || 'your-article');
+}
+
+function updateCharCount(el, countId, max) {
+  const len = el.value.length;
+  document.getElementById(countId).textContent = len;
+  document.getElementById(countId).style.color = len > max ? 'var(--red)' : len > max * 0.85 ? 'var(--amber)' : 'var(--text3)';
+}
+
+function updateSeoPreview() {
+  const title = document.getElementById('meta-title').value || document.getElementById('art-title').value || 'Article title will appear here';
+  const desc = document.getElementById('meta-desc').value || 'Meta description will appear here — make it compelling to improve click-through rate.';
+  document.getElementById('preview-title').textContent = title;
+  document.getElementById('preview-desc').textContent = desc;
+  updateSeoScore();
+}
+
+function updateSeoScore() {
+  const checks = [
+    {label:'Title set', ok: !!document.getElementById('art-title').value},
+    {label:'Meta title', ok: document.getElementById('meta-title').value.length >= 30},
+    {label:'Meta description', ok: document.getElementById('meta-desc').value.length >= 80},
+    {label:'Focus keyword', ok: !!document.getElementById('focus-kw').value},
+    {label:'Featured image', ok: document.getElementById('img-preview').style.display !== 'none'},
+    {label:'Article content', ok: document.getElementById('editor-body').innerText.trim().length > 100},
+  ];
+  const score = Math.round((checks.filter(c => c.ok).length / checks.length) * 100);
+  document.getElementById('seo-score-num').textContent = score + '%';
+  document.getElementById('seo-bar').style.width = score + '%';
+  const card = document.getElementById('seo-score-card');
+  if (score >= 70) {card.style.background='var(--green-light)';document.getElementById('seo-bar').style.background='var(--green)'}
+  else if (score >= 40) {card.style.background='var(--amber-light)';document.getElementById('seo-bar').style.background='var(--amber)'}
+  else {card.style.background='var(--red-light)';document.getElementById('seo-bar').style.background='var(--red)'}
+  const cl = document.getElementById('seo-checklist');
+  cl.innerHTML = checks.map(c => `
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:${c.ok?'var(--green)':'var(--text3)'}">
+      <span style="font-size:14px">${c.ok?'✓':'○'}</span> ${c.label}
+    </div>
+  `).join('');
+}
+
+// TAGS
+function addTag(e) {
+  if (e.key === 'Enter' || e.key === ',') {
+    e.preventDefault();
+    const val = e.target.value.replace(',','').trim();
+    if (val && !tags.includes(val)) {
+      tags.push(val);
+      const chip = document.createElement('div');
+      chip.className = 'tag-chip';
+      chip.dataset.tag = val;
+      chip.innerHTML = `${val}<button onclick="removeTag('${val}')">×</button>`;
+      document.getElementById('tag-wrap').insertBefore(chip, e.target);
+    }
+    e.target.value = '';
+  }
+}
+function removeTag(tag) {
+  tags = tags.filter(t => t !== tag);
+  const chip = document.querySelector(`.tag-chip[data-tag="${tag}"]`);
+  if (chip) chip.remove();
+}
+
+// IMAGE
+function previewImage(input) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      document.getElementById('img-preview-el').src = e.target.result;
+      document.getElementById('img-preview').style.display = 'block';
+      document.getElementById('upload-area').style.display = 'none';
+      updateSeoScore();
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+function removeImage() {
+  document.getElementById('img-preview').style.display = 'none';
+  document.getElementById('upload-area').style.display = 'block';
+  document.getElementById('img-input').value = '';
+  updateSeoScore();
+}
+function handleDrop(e) {
+  e.preventDefault();
+  const file = e.dataTransfer.files[0];
+  if (file && file.type.startsWith('image/')) {
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    document.getElementById('img-input').files = dt.files;
+    previewImage(document.getElementById('img-input'));
+  }
+}
+
+// PUBLISH / DRAFT
+function publishArticle() {
+  const title = document.getElementById('art-title').value;
+  if (!title) { showToast('Please add an article title', 'error'); return; }
+  showToast('Article published successfully!', 'success');
+  setTimeout(() => showPage('articles', document.querySelector('[onclick*=articles]')), 1200);
+}
+function saveDraft() {
+  showToast('Draft saved', 'success');
+}
+
+// DELETE
+function openDelete(id) {
+  deleteTarget = id;
+  document.getElementById('delete-modal').classList.add('open');
+}
+function confirmDelete() {
+  const idx = articles.findIndex(a => a.id === deleteTarget);
+  if (idx > -1) articles.splice(idx, 1);
+  renderArticles(articles, 'articles-tbody');
+  renderArticles(articles, 'articles-tbody2');
+  closeModal('delete-modal');
+  showToast('Article deleted', 'error');
+}
+
+function togglePublish(id) {
+  const art = articles.find(a => a.id === id);
+  if (art) {
+    art.status = art.status === 'published' ? 'draft' : 'published';
+    renderArticles(articles, 'articles-tbody');
+    renderArticles(articles, 'articles-tbody2');
+    showToast(art.status === 'published' ? 'Article published' : 'Article unpublished', 'success');
+  }
+}
+
+function editArticle(id) {
+  const art = articles.find(a => a.id === id);
+  if (!art) return;
+  document.getElementById('art-title').value = art.title;
+  updateSlug(art.title);
+  document.getElementById('meta-title').value = art.title;
+  updateCharCount(document.getElementById('meta-title'), 'meta-title-count', 60);
+  document.getElementById('art-category').value = art.category;
+  showPage('editor', document.querySelector('[onclick*=editor]'));
+  updateSeoPreview();
+}
+
+// EDITORS
+function openAddEditor() {
+  document.getElementById('add-editor-modal').classList.add('open');
+}
+function addEditor() {
+  const name = document.getElementById('new-editor-name').value.trim();
+  const email = document.getElementById('new-editor-email').value.trim();
+  const role = document.getElementById('new-editor-role').value;
+  if (!name || !email) { showToast('Please fill all fields', 'error'); return; }
+  const initials = name.split(' ').map(n => n[0]).join('').substring(0,2).toUpperCase();
+  users.push({name, email, role, articles:0, published:0, initials, color:'#B5D4F4', textColor:'#0C447C'});
+  closeModal('add-editor-modal');
+  renderUsers();
+  showToast(`Invite sent to ${email}`, 'success');
+  document.getElementById('new-editor-name').value = '';
+  document.getElementById('new-editor-email').value = '';
+}
+function removeUser(idx) {
+  if (confirm(`Remove ${users[idx].name}?`)) {
+    users.splice(idx, 1);
+    renderUsers();
+    showToast('Editor removed', 'success');
+  }
+}
+
+// MODAL
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+// TOAST
+function showToast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StartupSpire — Latest Startup News, Business Insights & Stories</title>
+<meta name="description" content="India's leading media platform for startup news, funding updates, business insights and entrepreneur stories. Stay ahead with StartupSpire.">
+<meta name="keywords" content="startup news India, startup funding, business insights, entrepreneur stories, IPO news, tech layoffs">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://startupspire.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StartupSpire — Latest Startup News & Business Insights">
+<meta property="og:description" content="India's leading media platform for startup news, funding updates, business insights and entrepreneur stories.">
+<meta property="og:image" content="https://static.startupspire.com/og-image.jpg">
+<meta property="og:url" content="https://startupspire.com/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"StartupSpire","url":"https://startupspire.com","description":"India's leading media platform for startup news and business insights","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://startupspire.com/search?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--accent:#E05A2B;--accent-light:#FDF0EB;--bg:#F7F6F3;--surface:#FFF;--border:#E8E6E0;--text:#1A1916;--text2:#6B6860;--text3:#A09E98;--max:1200px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+a{text-decoration:none;color:inherit}
+img{display:block}
+nav{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.nav-wrap{max-width:var(--max);margin:0 auto;padding:0 24px;display:flex;align-items:center;height:58px;gap:16px}
+.logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:var(--text);white-space:nowrap}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{font-size:13px;font-weight:500;color:var(--text2);padding:6px 11px;border-radius:7px;white-space:nowrap;transition:all 0.15s}
+.nav-links a:hover,.nav-links a.active{color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-search-btn{width:36px;height:36px;border-radius:8px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.nav-cta{background:var(--accent);color:#fff;font-size:13px;font-weight:600;padding:7px 16px;border-radius:8px;white-space:nowrap}
+.nav-admin{font-size:12px;font-weight:600;color:var(--text2);padding:7px 14px;border-radius:8px;border:1px solid var(--border);white-space:nowrap;transition:all 0.15s}
+.nav-admin:hover{border-color:var(--accent);color:var(--accent)}
+
+/* TICKER */
+.ticker{background:var(--accent);color:#fff;padding:7px 0;overflow:hidden}
+.ticker-inner{max-width:var(--max);margin:0 auto;padding:0 24px;display:flex;align-items:center}
+.ticker-label{background:rgba(0,0,0,0.18);padding:3px 12px;border-radius:3px;font-size:11px;font-weight:700;white-space:nowrap;margin-right:16px;letter-spacing:0.5px;text-transform:uppercase}
+.ticker-track-wrap{overflow:hidden;flex:1}
+.ticker-track{display:flex;gap:48px;animation:ticker 28s linear infinite;white-space:nowrap}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-item{font-size:12px;font-weight:500;opacity:0.92}
+.ticker-item::before{content:"•";margin-right:10px;opacity:0.55}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* HERO */
+.hero{padding:32px 0 24px}
+.hero-grid{display:grid;grid-template-columns:1fr 340px;gap:20px}
+.hero-main{position:relative;border-radius:14px;overflow:hidden;cursor:pointer}
+.hero-main img{width:100%;height:390px;object-fit:cover}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,transparent 55%)}
+.hero-content{position:absolute;bottom:0;left:0;right:0;padding:24px}
+.hero-badge{display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px}
+.hero-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:800;color:#fff;line-height:1.28;margin-bottom:10px}
+.hero-meta{font-size:12px;color:rgba(255,255,255,0.65);display:flex;gap:10px}
+.hero-stack{display:flex;flex-direction:column;gap:12px}
+.stack-card{display:flex;gap:12px;background:var(--surface);border-radius:10px;border:1px solid var(--border);padding:12px;cursor:pointer;transition:border-color 0.15s}
+.stack-card:hover{border-color:#D0CEC8}
+.stack-card img{width:82px;height:68px;object-fit:cover;border-radius:7px;flex-shrink:0}
+.stack-badge{font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px}
+.stack-title{font-size:13px;font-weight:500;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.stack-date{font-size:11px;color:var(--text3);margin-top:4px}
+
+/* SECTION */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin:32px 0 18px}
+.section-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px}
+.section-title::before{content:"";width:4px;height:22px;background:var(--accent);border-radius:2px}
+.see-all{font-size:13px;color:var(--accent);font-weight:500}
+
+/* CATEGORY PILLS */
+.cat-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.cat-pill{font-size:12px;font-weight:500;padding:5px 14px;border-radius:20px;border:1px solid var(--border);cursor:pointer;transition:all 0.15s;color:var(--text2);background:var(--surface)}
+.cat-pill.active,.cat-pill:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ARTICLE GRID */
+.article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:24px}
+.article-card{background:var(--surface);border-radius:12px;border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:transform 0.15s,border-color 0.15s}
+.article-card:hover{transform:translateY(-3px);border-color:#D0CEC8}
+.article-card img{width:100%;height:160px;object-fit:cover}
+.article-body{padding:14px}
+.art-badge-s{font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px}
+.art-title-s{font-size:14px;font-weight:500;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:10px}
+.art-foot{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text3)}
+.art-author{display:flex;align-items:center;gap:5px}
+.author-dot{width:20px;height:20px;border-radius:50%;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--accent)}
+
+/* FEATURED 2COL */
+.featured-2col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px}
+.wide-card{background:var(--surface);border-radius:12px;border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:transform 0.15s}
+.wide-card:hover{transform:translateY(-2px)}
+.wide-card img{width:100%;height:180px;object-fit:cover}
+.wide-card .article-body{padding:16px}
+.wide-card .art-title-s{font-size:15px;-webkit-line-clamp:2}
+
+/* OPINIONS */
+.opinions-strip{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:32px}
+.opinions-scroll{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.opinions-scroll::-webkit-scrollbar{display:none}
+.opinion-item{flex:0 0 210px;background:var(--bg);border-radius:10px;padding:14px;cursor:pointer}
+.opinion-tag{font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:5px}
+.opinion-title{font-size:13px;font-weight:500;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.opinion-author{font-size:11px;color:var(--text3);margin-top:7px}
+
+/* NEWSLETTER BANNER */
+.nl-banner{background:var(--text);border-radius:14px;padding:36px 40px;margin-bottom:32px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+.nl-banner h3{font-family:'Playfair Display',serif;font-size:24px;font-weight:800;color:#fff;margin-bottom:6px}
+.nl-banner p{font-size:14px;color:rgba(255,255,255,0.55);max-width:360px}
+.nl-form{display:flex;gap:8px;flex-shrink:0}
+.nl-input{padding:10px 16px;border-radius:8px;border:none;font-size:14px;font-family:'DM Sans',sans-serif;width:240px;outline:none}
+.nl-btn{padding:10px 20px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap}
+
+/* FOOTER */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:40px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:28px}
+.f-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;display:block;margin-bottom:10px}
+.f-logo span{color:var(--accent)}
+.f-tagline{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:14px}
+.social-row{display:flex;gap:7px}
+.social-btn{width:32px;height:32px;border-radius:7px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;cursor:pointer;color:var(--text2);transition:all 0.15s}
+.social-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.f-col h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text3);margin-bottom:12px}
+.f-col a{display:block;font-size:13px;color:var(--text2);margin-bottom:7px;transition:color 0.12s}
+.f-col a:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:16px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--text3)}
+
+@media(max-width:900px){
+  .hero-grid,.featured-2col{grid-template-columns:1fr}
+  .hero-stack{display:none}
+  .article-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .nl-banner{flex-direction:column;padding:28px}
+  .nl-form{flex-direction:column;width:100%}
+  .nl-input{width:100%}
+}
+@media(max-width:600px){
+  .article-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-wrap">
+    <a href="index.html" class="logo">Startup<span>Spire</span></a>
+    <div class="nav-links">
+      <a href="article-listing.html" class="active">News</a>
+      <a href="article-listing.html">Finance</a>
+      <a href="article-listing.html">Companies</a>
+      <a href="article-listing.html">Interviews</a>
+      <a href="article-listing.html">Opinions</a>
+      <a href="article-listing.html">Insights</a>
+      <a href="article-listing.html">AI & Tech</a>
+      <a href="article-listing.html">Funding</a>
+    </div>
+    <div class="nav-right">
+      <a href="login.html" class="nav-admin">Admin Login</a>
+      <a href="#" class="nav-cta">Get Featured</a>
+    </div>
+  </div>
+</nav>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="ticker-label">Live</div>
+    <div class="ticker-track-wrap">
+      <div class="ticker-track">
+        <span class="ticker-item">PhonePe puts IPO on hold amid West Asia conflict</span>
+        <span class="ticker-item">Meta announces 15,000 job cuts — 20% of workforce</span>
+        <span class="ticker-item">upGrad acquires Unacademy in all-stock deal</span>
+        <span class="ticker-item">Ecofy raises $42M for sustainable financing</span>
+        <span class="ticker-item">IDBI Bank shares crash 13% on privatisation uncertainty</span>
+        <span class="ticker-item">Zoho announces 2-week WFH starting March 16</span>
+        <span class="ticker-item">NSE IPO 2026: 20 merchant bankers appointed</span>
+        <span class="ticker-item">PhonePe puts IPO on hold amid West Asia conflict</span>
+        <span class="ticker-item">Meta announces 15,000 job cuts — 20% of workforce</span>
+        <span class="ticker-item">upGrad acquires Unacademy in all-stock deal</span>
+        <span class="ticker-item">Ecofy raises $42M for sustainable financing</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid">
+      <a href="article-detail.html" class="hero-main">
+        <img src="https://images.unsplash.com/photo-1549923746-c502d488b3ea?w=900&q=80" alt="Meta layoffs">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-badge">Layoffs</div>
+          <div class="hero-title">Meta to Cut 15,000 Jobs in Biggest Layoff Ever, 20% of Workforce Amid AI Push</div>
+          <div class="hero-meta"><span>StartupSpire News</span><span>·</span><span>14 Mar 2026</span><span>·</span><span>6 min read</span></div>
+        </div>
+      </a>
+      <div class="hero-stack">
+        <a href="article-detail.html" class="stack-card">
+          <img src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=200&q=75" alt="">
+          <div><div class="stack-badge">IPO</div><div class="stack-title">PhonePe Puts IPO on Hold Due to War-Driven Market Volatility</div><div class="stack-date">16 Mar 2026</div></div>
+        </a>
+        <a href="article-detail.html" class="stack-card">
+          <img src="https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=200&q=75" alt="">
+          <div><div class="stack-badge">Edtech</div><div class="stack-title">Unacademy's Acquisition by upGrad Signals a Sector's Reckoning</div><div class="stack-date">16 Mar 2026</div></div>
+        </a>
+        <a href="article-detail.html" class="stack-card">
+          <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=200&q=75" alt="">
+          <div><div class="stack-badge">AI</div><div class="stack-title">FedEx Moves Toward AI Agent Workforce in Major Automation Push</div><div class="stack-date">15 Mar 2026</div></div>
+        </a>
+        <a href="article-detail.html" class="stack-card">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=200&q=75" alt="">
+          <div><div class="stack-badge">Funding</div><div class="stack-title">Ecofy Bags $42M, Upgrad to Acquire Unacademy & More — Daily Roundup</div><div class="stack-date">16 Mar 2026</div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LATEST NEWS -->
+  <div class="section-header">
+    <div class="section-title">Latest News</div>
+    <a class="see-all" href="article-listing.html">See all →</a>
+  </div>
+  <div class="cat-pills">
+    <div class="cat-pill active">All</div>
+    <div class="cat-pill">Funding</div>
+    <div class="cat-pill">IPO</div>
+    <div class="cat-pill">Layoffs</div>
+    <div class="cat-pill">AI</div>
+    <div class="cat-pill">Edtech</div>
+    <div class="cat-pill">Finance</div>
+  </div>
+  <div class="article-grid">
+    <a href="article-detail.html" class="article-card">
+      <img src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=500&q=75" alt="" loading="lazy">
+      <div class="article-body"><div class="art-badge-s">IPO</div><div class="art-title-s">PhonePe Puts IPO on Hold Due to War-Driven Market Volatility</div><div class="art-foot"><div class="art-author"><div class="author-dot">NK</div>Nitin Konde</div><span>16 Mar</span></div></div>
+    </a>
+    <a href="article-detail.html" class="article-card">
+      <img src="https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=500&q=75" alt="" loading="lazy">
+      <div class="article-body"><div class="art-badge-s">Edtech</div><div class="art-title-s">A Tale of Two Edtechs: Unacademy's Acquisition by upGrad Signals a Sector's Reckoning</div><div class="art-foot"><div class="art-author"><div class="author-dot">SK</div>Shubham Kumar</div><span>16 Mar</span></div></div>
+    </a>
+    <a href="article-detail.html" class="article-card">
+      <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=500&q=75" alt="" loading="lazy">
+      <div class="article-body"><div class="art-badge-s">AI</div><div class="art-title-s">FedEx Moves Toward AI Agent Workforce in Major Automation Push</div><div class="art-foot"><div class="art-author"><div class="author-dot">NK</div>Nitin Konde</div><span>15 Mar</span></div></div>
+    </a>
+    <a href="article-detail.html" class="article-card">
+      <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=500&q=75" alt="" loading="lazy">
+      <div class="article-body"><div class="art-badge-s">Finance</div><div class="art-title-s">IDBI Bank Shares Crash 13% After Reports Govt May Scrap Stake Sale</div><div class="art-foot"><div class="art-author"><div class="author-dot">ST</div>StartupSpire</div><span>16 Mar</span></div></div>
+    </a>
+    <a href="article-detail.html" class="article-card">
+      <img src="https://images.unsplash.com/photo-1560472355-536de3962603?w=500&q=75" alt="" loading="lazy">
+      <div class="article-body"><div class="art-badge-s">Careers</div><div class="art-title-s">No AI, No Promotion: Accenture CEO Makes AI Skills Mandatory for Career Growth</div><div class="art-foot"><div class="art-author"><div class="author-dot">ST</div>StartupSpire</div><span>14 Mar</span></div></div>
+    </a>
+    <a href="article-detail.html" class="article-card">
+      <img src="https://images.unsplash.com/photo-1642790551116-304d86d2e6a9?w=500&q=75" alt="" loading="lazy">
+      <div class="article-body"><div class="art-badge-s">AI</div><div class="art-title-s">AI Is Redefining Coding Jobs: Perplexity CEO Warns CS Is Returning to Maths</div><div class="art-foot"><div class="art-author"><div class="author-dot">ST</div>StartupSpire</div><span>15 Mar</span></div></div>
+    </a>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="section-header">
+    <div class="section-title">Featured Stories</div>
+    <a class="see-all" href="article-listing.html">See all →</a>
+  </div>
+  <div class="featured-2col">
+    <a href="article-detail.html" class="wide-card">
+      <img src="https://images.unsplash.com/photo-1559526324-593bc073d938?w=600&q=75" alt="" loading="lazy">
+      <div class="article-body"><div class="art-badge-s">IPO</div><div class="art-title-s">NSE IPO 2026: Exchange Appoints 20 Merchant Bankers; Listing Could Value NSE Near ₹5 Lakh Crore</div><div class="art-foot"><div class="art-author"><div class="author-dot">MK</div>Muskaan Kapoor</div><span>13 Mar</span></div></div>
+    </a>
+    <a href="article-detail.html" class="wide-card">
+      <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&q=75" alt="" loading="lazy">
+      <div class="article-body"><div class="art-badge-s">Startups</div><div class="art-title-s">After Uber, Travis Kalanick Bets on Robotics with New Startup Atoms</div><div class="art-foot"><div class="art-author"><div class="author-dot">NK</div>Nitin Konde</div><span>16 Mar</span></div></div>
+    </a>
+  </div>
+
+  <!-- OPINIONS -->
+  <div class="section-header">
+    <div class="section-title">Opinions & Insights</div>
+    <a class="see-all" href="article-listing.html">See all →</a>
+  </div>
+  <div class="opinions-strip">
+    <div class="opinions-scroll">
+      <a href="article-detail.html" class="opinion-item"><div class="opinion-tag">Opinion</div><div class="opinion-title">Why Indian Startups Must Stop Chasing Valuations and Start Building Profits</div><div class="opinion-author">Rahul Mehta · 10 Mar</div></a>
+      <a href="article-detail.html" class="opinion-item"><div class="opinion-tag">Insight</div><div class="opinion-title">The Rise of D2C Brands in Tier 2 Cities: What's Driving the Boom?</div><div class="opinion-author">Priya Shah · 9 Mar</div></a>
+      <a href="article-detail.html" class="opinion-item"><div class="opinion-tag">Opinion</div><div class="opinion-title">India's Fintech Sector Is at an Inflection Point — Regulation Matters Now</div><div class="opinion-author">Arjun Nair · 7 Mar</div></a>
+      <a href="article-detail.html" class="opinion-item"><div class="opinion-tag">Learning</div><div class="opinion-title">10 Lessons Every First-Time Founder Wishes They Knew Before Starting Up</div><div class="opinion-author">Kavya Iyer · 5 Mar</div></a>
+      <a href="article-detail.html" class="opinion-item"><div class="opinion-tag">Insight</div><div class="opinion-title">How B2B SaaS Startups in India Are Finally Winning on the Global Stage</div><div class="opinion-author">Vikram Bose · 3 Mar</div></a>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER BANNER -->
+  <div class="nl-banner">
+    <div>
+      <h3>Get startup news in your inbox</h3>
+      <p>Join 2.4M+ readers who get India's top startup stories every morning. Free, no spam, unsubscribe anytime.</p>
+    </div>
+    <div class="nl-form">
+      <input class="nl-input" type="email" id="nl-email" placeholder="your@email.com">
+      <button class="nl-btn" onclick="nlSubscribe()">Subscribe Free</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <span class="f-logo">Startup<span>Spire</span></span>
+        <div class="f-tagline">India's leading media platform for startup news, business insights, and entrepreneur stories.</div>
+        <div class="social-row">
+          <div class="social-btn">in</div><div class="social-btn">tw</div><div class="social-btn">tg</div><div class="social-btn">yt</div><div class="social-btn">wa</div>
+        </div>
+      </div>
+      <div class="f-col">
+        <h4>Company</h4>
+        <a href="#">About</a><a href="#">Contact Us</a><a href="#">Careers</a><a href="#">Advertise</a><a href="#">Community</a>
+      </div>
+      <div class="f-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy Policy</a><a href="#">Terms & Conditions</a><a href="#">Copyright</a><a href="#">Disclaimer</a><a href="#">Refund Policy</a>
+      </div>
+      <div class="f-col">
+        <h4>Editorial</h4>
+        <a href="#">Code of Ethics</a><a href="#">Fact Checking</a><a href="sitemap.xml">News Sitemap</a><a href="#">Grievance</a><a href="robots.txt">Robots.txt</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 StartupSpire. All rights reserved.</span>
+      <span>Made with ❤️ for India's startup ecosystem</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.cat-pill').forEach(p => {
+  p.addEventListener('click', function() {
+    document.querySelectorAll('.cat-pill').forEach(x => x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+function nlSubscribe() {
+  const e = document.getElementById('nl-email').value;
+  if (!e || !e.includes('@')) { alert('Please enter a valid email.'); return; }
+  alert('You\'re subscribed! Check your inbox for a confirmation email.');
+  document.getElementById('nl-email').value = '';
+}
+</script>
+</body>
+</html>
